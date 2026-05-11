@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduBrasil | O seu próximo nível profissional</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0A1F3C',
+              primary: '#113264',
+              gold: '#D4AF37',
+              yellow: '#FBBF24'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    .marquee-container {
+      display: flex;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    
+    .marquee-content {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 3rem;
+      padding-right: 3rem;
+      animation: marquee 30s linear infinite;
+    }
+    
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    
+    .nav-top {
+      background-color: transparent;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    .faq-answer {
+      transition: all 0.3s ease-in-out;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+    
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      opacity: 1;
+      padding-top: 1rem;
+      padding-bottom: 0.5rem;
+    }
+    
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] selection:bg-[#D4AF37] selection:text-[#0A1F3C]">
+
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 nav-top">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      
+      <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+        <i data-lucide="graduation-cap" id="nav-logo-icon" class="w-8 h-8 text-white transition-colors duration-300"></i>
+        <span class="text-2xl font-bold tracking-tight text-white transition-colors duration-300" id="nav-logo-text">
+          EDU<span id="nav-logo-highlight" class="text-yellow-400 transition-colors duration-300">BRASIL</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <div class="flex gap-6" id="desktop-nav-links">
+          <a href="index.html" id="nav-home-link" class="nav-link text-sm font-medium transition-colors hover:text-[#D4AF37] text-yellow-400">Home</a>
+          <a href="sobre.html" class="nav-link-other text-sm font-medium transition-colors hover:text-[#D4AF37] text-slate-200">Sobre</a>
+          <a href="cursos.html" class="nav-link-other text-sm font-medium transition-colors hover:text-[#D4AF37] text-slate-200">Cursos</a>
+          <a href="contato.html" class="nav-link-other text-sm font-medium transition-colors hover:text-[#D4AF37] text-slate-200">Contato</a>
+        </div>
+        <a id="nav-cta-btn" href="contato.html" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5 bg-white text-[#113264] hover:bg-slate-50 shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Falar com Consultor
+        </a>
+      </div>
+
+      <button class="md:hidden" onclick="toggleMobileMenu()">
+        <i data-lucide="menu" id="mobile-menu-icon" class="text-white"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-slate-100 flex-col py-4 px-6 gap-4">
+      <a href="index.html" class="text-left text-lg font-medium py-2 text-[#113264]">Home</a>
+      <a href="sobre.html" class="text-left text-lg font-medium py-2 text-slate-600">Sobre</a>
+      <a href="cursos.html" class="text-left text-lg font-medium py-2 text-slate-600">Cursos</a>
+      <a href="contato.html" class="text-left text-lg font-medium py-2 text-slate-600">Contato</a>
+      <a href="contato.html" class="flex items-center justify-center gap-2 w-full mt-2 bg-[#D4AF37] text-[#0A1F3C] py-3 rounded-lg font-bold shadow-md">
+        <i data-lucide="message-circle" class="w-5 h-5"></i> Falar com Consultor
+      </a>
+    </div>
+  </nav>
+
+  <main class="min-h-screen">
+    <div id="page-home" class="page-section block">
+      
+      <section class="relative min-h-screen flex items-center overflow-hidden bg-[#0A1F3C]">
+        <div id="hero-bg-0" class="hero-bg absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out opacity-100">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Excelência" class="w-full h-full object-cover opacity-30 mix-blend-overlay scale-105 animate-[pulse_20s_ease-in-out_infinite]" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A1F3C] via-[#0A1F3C]/90 to-[#0A1F3C]/40 md:to-transparent"></div>
+        </div>
+        <div id="hero-bg-1" class="hero-bg absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out opacity-0">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Pós-Graduação" class="w-full h-full object-cover opacity-30 mix-blend-overlay scale-105 animate-[pulse_20s_ease-in-out_infinite]" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A1F3C] via-[#0A1F3C]/90 to-[#0A1F3C]/40 md:to-transparent"></div>
+        </div>
+        <div id="hero-bg-2" class="hero-bg absolute inset-0 z-0 transition-opacity duration-1000 ease-in-out opacity-0">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Tecnologia" class="w-full h-full object-cover opacity-30 mix-blend-overlay scale-105 animate-[pulse_20s_ease-in-out_infinite]" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A1F3C] via-[#0A1F3C]/90 to-[#0A1F3C]/40 md:to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full pt-28 pb-32">
+          <div id="hero-content" class="max-w-3xl fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-8 backdrop-blur-md">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> <span id="hero-tag">Excelência em Educação EAD</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-[1.1] mb-6 tracking-tight drop-shadow-lg">
+              <span id="hero-title">O seu próximo nível profissional </span>
+              <span id="hero-highlight" class="text-[#D4AF37] block mt-2">começa aqui.</span>
+            </h1>
+            <p id="hero-desc" class="text-lg md:text-xl text-slate-300 mb-10 leading-relaxed font-light max-w-2xl">
+              Cursos de graduação e pós-graduação com metodologia inovadora, flexibilidade para a sua rotina e reconhecimento máximo pelo MEC.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="cursos.html" class="inline-flex bg-[#D4AF37] text-[#0A1F3C] px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition-all hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(212,175,55,0.4)] items-center justify-center gap-2">
+                Conheça os Cursos <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </a>
+              <a href="contato.html" class="inline-flex bg-transparent border border-white/30 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-all items-center justify-center gap-2">
+                Falar com Consultor
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-12 left-0 w-full z-20">
+          <div class="max-w-7xl mx-auto px-6 md:px-12 flex gap-3">
+            <button onclick="setHeroSlide(0)" class="hero-dot transition-all duration-300 rounded-full h-1.5 w-8 bg-[#D4AF37]" aria-label="Ir para o slide 1"></button>
+            <button onclick="setHeroSlide(1)" class="hero-dot transition-all duration-300 rounded-full h-1.5 w-2 bg-white/30 hover:bg-white/60" aria-label="Ir para o slide 2"></button>
+            <button onclick="setHeroSlide(2)" class="hero-dot transition-all duration-300 rounded-full h-1.5 w-2 bg-white/30 hover:bg-white/60" aria-label="Ir para o slide 3"></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="bg-[#113264] py-4 border-y border-[#D4AF37]/30 marquee-container relative z-20">
+        <div class="marquee-content text-[#D4AF37] font-semibold text-sm tracking-widest">
+          <span class="flex items-center gap-2"><i data-lucide="award" class="w-4.5 h-4.5"></i> NOTA MÁXIMA NO MEC</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="monitor-play" class="w-4.5 h-4.5"></i> AULAS 100% ONLINE E FLEXÍVEIS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="users" class="w-4.5 h-4.5"></i> +10 MIL ALUNOS FORMADOS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4.5 h-4.5"></i> CONCLUA NO SEU RITMO</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="award" class="w-4.5 h-4.5"></i> NOTA MÁXIMA NO MEC</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="monitor-play" class="w-4.5 h-4.5"></i> AULAS 100% ONLINE E FLEXÍVEIS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="users" class="w-4.5 h-4.5"></i> +10 MIL ALUNOS FORMADOS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4.5 h-4.5"></i> CONCLUA NO SEU RITMO</span>
+          <span>•</span>
+        </div>
+        <div class="marquee-content text-[#D4AF37] font-semibold text-sm tracking-widest" aria-hidden="true">
+          <span class="flex items-center gap-2"><i data-lucide="award" class="w-4.5 h-4.5"></i> NOTA MÁXIMA NO MEC</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="monitor-play" class="w-4.5 h-4.5"></i> AULAS 100% ONLINE E FLEXÍVEIS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="users" class="w-4.5 h-4.5"></i> +10 MIL ALUNOS FORMADOS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4.5 h-4.5"></i> CONCLUA NO SEU RITMO</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="award" class="w-4.5 h-4.5"></i> NOTA MÁXIMA NO MEC</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="monitor-play" class="w-4.5 h-4.5"></i> AULAS 100% ONLINE E FLEXÍVEIS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="users" class="w-4.5 h-4.5"></i> +10 MIL ALUNOS FORMADOS</span>
+          <span>•</span>
+          <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4.5 h-4.5"></i> CONCLUA NO SEU RITMO</span>
+          <span>•</span>
+        </div>
+      </div>
+
+      <section class="py-12 bg-white border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 text-center">
+          <p class="text-slate-400 text-sm font-semibold uppercase tracking-widest mb-8">Nossos alunos se destacam em empresas como:</p>
+          <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale">
+            <div class="text-xl font-black text-slate-800 tracking-tighter flex items-center gap-1 hover:grayscale-0 hover:text-[#113264] transition-all"><i data-lucide="hexagon" class="w-6 h-6"></i> TECHCORP</div>
+            <div class="text-xl font-bold text-slate-800 tracking-widest flex items-center gap-1 hover:grayscale-0 hover:text-[#113264] transition-all"><i data-lucide="triangle" class="w-6 h-6"></i> FINANCIA</div>
+            <div class="text-2xl font-serif font-bold text-slate-800 flex items-center gap-1 hover:grayscale-0 hover:text-[#113264] transition-all">Global<span class="text-[#D4AF37]">.</span>RH</div>
+            <div class="text-xl font-black text-slate-800 italic flex items-center gap-1 hover:grayscale-0 hover:text-[#113264] transition-all"><i data-lucide="zap" class="w-6 h-6"></i> INOVA</div>
+            <div class="text-lg font-bold text-slate-800 flex items-center gap-2 hover:grayscale-0 hover:text-[#113264] transition-all"><i data-lucide="globe-2" class="w-6 h-6"></i> MUNDO NEGÓCIOS</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-[#F8FAFC] relative z-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-[#113264] font-bold text-sm uppercase tracking-widest mb-3">Nossos Diferenciais</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight">O padrão de qualidade que o seu currículo exige.</h3>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="group p-8 rounded-2xl bg-white border border-slate-100 hover:shadow-2xl hover:shadow-[#113264]/5 hover:-translate-y-2 transition-all duration-300 cursor-default">
+              <div class="w-14 h-14 bg-[#113264]/5 rounded-xl flex items-center justify-center text-[#113264] mb-6 group-hover:bg-[#113264] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="book-open" class="w-7 h-7"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-3">Metodologia Ágil</h4>
+              <p class="text-slate-600 leading-relaxed text-sm">Conteúdos práticos, atualizados e focados na realidade do mercado de trabalho.</p>
+            </div>
+            
+            <div class="group p-8 rounded-2xl bg-white border border-slate-100 hover:shadow-2xl hover:shadow-[#113264]/5 hover:-translate-y-2 transition-all duration-300 cursor-default">
+              <div class="w-14 h-14 bg-[#113264]/5 rounded-xl flex items-center justify-center text-[#113264] mb-6 group-hover:bg-[#113264] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="target" class="w-7 h-7"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-3">Ensino Flexível</h4>
+              <p class="text-slate-600 leading-relaxed text-sm">Estude onde e quando quiser, no seu ritmo, com nossa plataforma EAD intuitiva.</p>
+            </div>
+
+            <div class="group p-8 rounded-2xl bg-white border border-slate-100 hover:shadow-2xl hover:shadow-[#113264]/5 hover:-translate-y-2 transition-all duration-300 cursor-default">
+              <div class="w-14 h-14 bg-[#113264]/5 rounded-xl flex items-center justify-center text-[#113264] mb-6 group-hover:bg-[#113264] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="users" class="w-7 h-7"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-3">Suporte Humanizado</h4>
+              <p class="text-slate-600 leading-relaxed text-sm">Tutores especialistas e atendimento individualizado durante toda a jornada.</p>
+            </div>
+
+            <div class="group p-8 rounded-2xl bg-white border border-slate-100 hover:shadow-2xl hover:shadow-[#113264]/5 hover:-translate-y-2 transition-all duration-300 cursor-default">
+              <div class="w-14 h-14 bg-[#113264]/5 rounded-xl flex items-center justify-center text-[#113264] mb-6 group-hover:bg-[#113264] group-hover:text-white group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-3">Certificação de Peso</h4>
+              <p class="text-slate-600 leading-relaxed text-sm">Conclua no seu tempo e receba um diploma idêntico ao presencial, com validade nacional.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative z-10 order-2 lg:order-1">
+              <h2 class="text-[#113264] font-bold text-sm uppercase tracking-widest mb-3">Público-Alvo</h2>
+              <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight mb-8">
+                A EduBrasil é a escolha ideal se você se identifica com alguma destas situações:
+              </h3>
+              
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0 mt-1">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-[#0A1F3C] text-lg">Precisa de flexibilidade de horário</h4>
+                    <p class="text-slate-600 text-sm">Trabalha durante o dia e precisa de um ensino que se adapte à sua rotina corrida.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0 mt-1">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-[#0A1F3C] text-lg">Busca progressão de carreira</h4>
+                    <p class="text-slate-600 text-sm">Quer assumir cargos de liderança ou receber uma promoção através de um currículo forte.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0 mt-1">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-[#0A1F3C] text-lg">Quer mudar de área (Transição)</h4>
+                    <p class="text-slate-600 text-sm">Deseja migrar para setores que pagam mais e têm maior demanda de mercado.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0 mt-1">
+                    <i data-lucide="check" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-[#0A1F3C] text-lg">Busca ensino de qualidade por um valor justo</h4>
+                    <p class="text-slate-600 text-sm">Sabe que mensalidades não precisam ser abusivas para garantir um diploma de peso com nota máxima no MEC.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="contato.html" class="mt-10 inline-block text-center bg-[#113264] text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-[#0A1F3C] transition-all hover:-translate-y-1 shadow-lg w-full sm:w-auto">
+                Sim, este é o meu momento
+              </a>
+            </div>
+
+            <div class="relative order-1 lg:order-2">
+              <div class="absolute inset-0 bg-[#D4AF37] rounded-3xl transform translate-x-4 translate-y-4 opacity-50 z-0"></div>
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Alunos colaborando" class="relative z-10 rounded-3xl shadow-xl w-full object-cover h-[500px]" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-[#0A1F3C] overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-[#113264] opacity-50 skew-x-12 origin-top-right z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div class="max-w-2xl">
+              <h2 class="text-[#D4AF37] font-bold text-sm uppercase tracking-widest mb-3 flex items-center gap-2">
+                <span class="w-8 h-1 bg-[#D4AF37] block"></span> Catálogo Premium
+              </h2>
+              <h3 class="text-3xl md:text-4xl font-bold text-white tracking-tight">Cursos desenhados para o mercado.</h3>
+            </div>
+            
+            <div class="flex gap-3">
+              <button onclick="scrollCursos('left')" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-[#0A1F3C] hover:border-[#D4AF37] transition-all bg-white/10 backdrop-blur">
+                <i data-lucide="chevron-left" class="w-6 h-6"></i>
+              </button>
+              <button onclick="scrollCursos('right')" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-[#0A1F3C] hover:border-[#D4AF37] transition-all bg-white/10 backdrop-blur">
+                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pl-6 md:pl-12 relative z-10">
+          <div id="cursos-container" class="flex gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-8 pt-4 pr-6">
+            
+            <div class="min-w-[320px] md:min-w-[400px] snap-start bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-100 group cursor-pointer hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="MBA" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-4 left-4 text-xs font-bold px-4 py-1.5 rounded-full shadow-md backdrop-blur-sm bg-white text-[#0A1F3C]">Pós-Graduação</div>
+              </div>
+              <div class="p-8 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xl font-bold text-[#0A1F3C] mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">MBA em Gestão Estratégica de Negócios</h4>
+                  <p class="text-slate-500 text-sm mb-6 line-clamp-2">Aprofunde seus conhecimentos e destaque-se no mercado com uma metodologia focada na prática e resultados.</p>
+                </div>
+                <div class="flex items-center justify-between pt-6 border-t border-slate-100 mt-auto">
+                  <div class="flex items-center gap-2 text-sm font-medium text-[#113264]">
+                    <i data-lucide="play-circle" class="w-4.5 h-4.5 text-[#D4AF37]"></i> 100% EAD
+                  </div>
+                  <a href="contato.html" class="text-[#113264] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Saber Valor <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="min-w-[320px] md:min-w-[400px] snap-start bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-100 group cursor-pointer hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sistemas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-4 left-4 text-xs font-bold px-4 py-1.5 rounded-full shadow-md backdrop-blur-sm bg-[#D4AF37] text-[#0A1F3C]">Graduação</div>
+              </div>
+              <div class="p-8 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xl font-bold text-[#0A1F3C] mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">Análise e Desenvolvimento de Sistemas</h4>
+                  <p class="text-slate-500 text-sm mb-6 line-clamp-2">Domine as linguagens de programação mais exigidas e ingresse no mercado que mais contrata no mundo.</p>
+                </div>
+                <div class="flex items-center justify-between pt-6 border-t border-slate-100 mt-auto">
+                  <div class="flex items-center gap-2 text-sm font-medium text-[#113264]">
+                    <i data-lucide="play-circle" class="w-4.5 h-4.5 text-[#D4AF37]"></i> 100% EAD
+                  </div>
+                  <a href="contato.html" class="text-[#113264] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Saber Valor <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="min-w-[320px] md:min-w-[400px] snap-start bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-100 group cursor-pointer hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="RH" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-4 left-4 text-xs font-bold px-4 py-1.5 rounded-full shadow-md backdrop-blur-sm bg-[#113264] text-white">Capacitação</div>
+              </div>
+              <div class="p-8 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xl font-bold text-[#0A1F3C] mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">Gestão de Recursos Humanos 4.0</h4>
+                  <p class="text-slate-500 text-sm mb-6 line-clamp-2">Atualize-se sobre os processos modernos de contratação, retenção de talentos e desenvolvimento humano.</p>
+                </div>
+                <div class="flex items-center justify-between pt-6 border-t border-slate-100 mt-auto">
+                  <div class="flex items-center gap-2 text-sm font-medium text-[#113264]">
+                    <i data-lucide="play-circle" class="w-4.5 h-4.5 text-[#D4AF37]"></i> 100% EAD
+                  </div>
+                  <a href="contato.html" class="text-[#113264] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Saber Valor <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="min-w-[320px] md:min-w-[400px] snap-start bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-100 group cursor-pointer hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+              <div class="relative h-56 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="MKT" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div class="absolute top-4 left-4 text-xs font-bold px-4 py-1.5 rounded-full shadow-md backdrop-blur-sm bg-white text-[#0A1F3C]">Pós-Graduação</div>
+              </div>
+              <div class="p-8 flex-grow flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xl font-bold text-[#0A1F3C] mb-3 leading-tight group-hover:text-[#D4AF37] transition-colors">Especialização em Marketing Digital</h4>
+                  <p class="text-slate-500 text-sm mb-6 line-clamp-2">Lidere estratégias de marketing na internet, dominando tráfego, conversão e análise de dados.</p>
+                </div>
+                <div class="flex items-center justify-between pt-6 border-t border-slate-100 mt-auto">
+                  <div class="flex items-center gap-2 text-sm font-medium text-[#113264]">
+                    <i data-lucide="play-circle" class="w-4.5 h-4.5 text-[#D4AF37]"></i> 100% EAD
+                  </div>
+                  <a href="contato.html" class="text-[#113264] font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Saber Valor <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        
+        <div class="flex justify-center mt-8 relative z-10">
+           <a href="contato.html" class="text-white font-bold flex items-center gap-2 hover:text-[#D4AF37] transition-colors border-b-2 border-transparent hover:border-[#D4AF37] pb-1">
+              Falar com consultor sobre outros cursos <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </div>
+      </section>
+
+      <section class="py-24 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div class="text-center max-w-3xl mx-auto mb-20">
+            <h2 class="text-[#113264] font-bold text-sm uppercase tracking-widest mb-3">Sua Jornada</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight">Do primeiro clique ao diploma na mão.</h3>
+            <p class="mt-4 text-slate-600">Entenda como é simples e rápido iniciar a sua transformação educacional com a EduBrasil.</p>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-8 relative">
+            <div class="hidden md:block absolute top-10 left-[10%] right-[10%] h-0.5 bg-slate-200 z-0"></div>
+
+            <div class="relative z-10 text-center group">
+              <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center text-[#113264] mb-6 shadow-sm group-hover:border-[#D4AF37] group-hover:text-[#D4AF37] group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="mouse-pointer-click" class="w-8 h-8"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-2">1. Inscrição Fácil</h4>
+              <p class="text-slate-500 text-sm px-4">Fale com um consultor, tire dúvidas e faça sua matrícula 100% online em poucos minutos.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+              <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center text-[#113264] mb-6 shadow-sm group-hover:border-[#D4AF37] group-hover:text-[#D4AF37] group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="laptop" class="w-8 h-8"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-2">2. Acesso Imediato</h4>
+              <p class="text-slate-500 text-sm px-4">Receba seus dados de acesso e entre na nossa plataforma EAD interativa imediatamente.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+              <div class="w-20 h-20 mx-auto bg-white border-4 border-slate-100 rounded-full flex items-center justify-center text-[#113264] mb-6 shadow-sm group-hover:border-[#D4AF37] group-hover:text-[#D4AF37] group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="calendar-check" class="w-8 h-8"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-2">3. Estude no seu Ritmo</h4>
+              <p class="text-slate-500 text-sm px-4">Aulas gravadas, material didático atualizado e suporte de tutores durante todo o curso.</p>
+            </div>
+
+            <div class="relative z-10 text-center group">
+              <div class="w-20 h-20 mx-auto bg-[#113264] border-4 border-[#113264] rounded-full flex items-center justify-center text-white mb-6 shadow-xl group-hover:bg-[#D4AF37] group-hover:border-[#D4AF37] group-hover:scale-110 transition-all duration-300">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+              <h4 class="text-xl font-bold text-[#0A1F3C] mb-2">4. Diploma Reconhecido</h4>
+              <p class="text-slate-500 text-sm px-4">Conclua o curso e receba sua certificação com peso e validade em todo o território nacional.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+              <div class="absolute -inset-4 bg-gradient-to-tr from-[#113264] to-[#F8FAFC] rounded-[2.5rem] transform -rotate-3 z-0 transition-transform duration-500 group-hover:rotate-0"></div>
+              <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ambiente Institucional" class="relative z-10 rounded-3xl shadow-xl w-full object-cover h-[500px]" />
+              <div class="absolute -bottom-8 -right-8 z-20 bg-[#0A1F3C] p-8 rounded-2xl shadow-2xl text-white hidden md:block animate-bounce" style="animation-duration: 4s;">
+                <p class="text-4xl font-bold text-[#D4AF37] mb-1">15+</p>
+                <p class="text-sm font-medium text-slate-300">Anos de Tradição<br/>no Ensino EAD</p>
+              </div>
+            </div>
+
+            <div class="relative z-10">
+              <h2 class="text-[#113264] font-bold text-sm uppercase tracking-widest mb-3">A Instituição</h2>
+              <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight mb-6">
+                Mais que uma escola, somos o seu parceiro de carreira.
+              </h3>
+              <div class="space-y-6 text-slate-600 leading-relaxed text-lg">
+                <p>Nascemos com um propósito claro: democratizar o acesso à educação de excelência no Brasil, acreditando que a formação profissional contínua é a chave da transformação.</p>
+                <p>Nosso modelo une a solidez acadêmica com a inovação tecnológica, proporcionando uma experiência imersiva e totalmente alinhada com as demandas das grandes empresas.</p>
+              </div>
+              <div class="mt-10 grid grid-cols-2 gap-6 border-t border-slate-100 pt-8">
+                <div>
+                  <h4 class="text-3xl font-bold text-[#113264] mb-1">98%</h4>
+                  <p class="text-sm text-slate-500">De satisfação entre nossos alunos formados.</p>
+                </div>
+                <div>
+                  <h4 class="text-3xl font-bold text-[#113264] mb-1">Top 10</h4>
+                  <p class="text-sm text-slate-500">Instituições EAD mais bem avaliadas no MEC.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-[#0A1F3C] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-[#113264] to-transparent rounded-full blur-3xl opacity-60 animate-[pulse_10s_ease-in-out_infinite]"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#D4AF37] to-transparent rounded-full blur-3xl opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-[#D4AF37] font-bold text-sm uppercase tracking-widest mb-3">Histórias de Sucesso</h2>
+            <h3 class="text-3xl md:text-5xl font-bold text-white tracking-tight">O impacto da educação na vida real.</h3>
+          </div>
+
+          <div class="max-w-4xl mx-auto">
+            <div id="test-content" class="bg-white/5 backdrop-blur-md border border-white/10 p-10 md:p-16 rounded-3xl relative fade-in">
+              <i data-lucide="quote" class="absolute top-8 right-8 text-white/10 w-16 h-16 md:w-24 md:h-24"></i>
+              
+              <div class="flex text-[#D4AF37] mb-8 gap-1">
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+              </div>
+              
+              <p id="test-text" class="text-white text-xl md:text-3xl leading-relaxed mb-10 font-light">
+                "A flexibilidade do EAD me permitiu conciliar o trabalho com a pós-graduação. O material é extremamente atualizado e os tutores são muito atenciosos."
+              </p>
+              
+              <div class="flex items-center gap-6">
+                <img id="test-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Mariana Silva" class="w-16 h-16 rounded-full border-2 border-[#D4AF37] shadow-lg shadow-[#D4AF37]/20" />
+                <div>
+                  <h5 id="test-name" class="text-white font-bold text-lg">Mariana Silva</h5>
+                  <p id="test-role" class="text-[#D4AF37]">Analista Financeira</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center gap-3 mt-10">
+              <button onclick="setTestimonial(0)" class="test-dot transition-all duration-300 rounded-full h-2 w-10 bg-[#D4AF37]"></button>
+              <button onclick="setTestimonial(1)" class="test-dot transition-all duration-300 rounded-full h-2 w-2 bg-white/20 hover:bg-white/50"></button>
+              <button onclick="setTestimonial(2)" class="test-dot transition-all duration-300 rounded-full h-2 w-2 bg-white/20 hover:bg-white/50"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div class="flex flex-col md:flex-row items-center justify-between mb-16 gap-8">
+            <div class="max-w-2xl text-center md:text-left">
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F56040] text-white text-xs font-bold uppercase tracking-wider mb-4">
+                <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+              </div>
+              <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight">Acompanhe nossa rotina e dicas exclusivas.</h3>
+            </div>
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="shrink-0 bg-white border border-slate-200 text-[#0A1F3C] px-8 py-3 rounded-full font-bold hover:bg-slate-50 hover:shadow-lg transition-all flex items-center gap-2">
+              Seguir @edubrasil <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="relative group aspect-square rounded-2xl overflow-hidden bg-slate-100 block shadow-sm hover:shadow-xl transition-all">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Post Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-[#0A1F3C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 text-white">
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="heart" class="w-5 h-5 fill-current"></i> 1.2k</span>
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> 84</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="relative group aspect-square rounded-2xl overflow-hidden bg-slate-100 block shadow-sm hover:shadow-xl transition-all">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Post Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-[#0A1F3C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 text-white">
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="heart" class="w-5 h-5 fill-current"></i> 856</span>
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> 42</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="relative group aspect-square rounded-2xl overflow-hidden bg-slate-100 block hidden md:block shadow-sm hover:shadow-xl transition-all">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Post Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-[#0A1F3C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 text-white">
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="heart" class="w-5 h-5 fill-current"></i> 2.1k</span>
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> 120</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="relative group aspect-square rounded-2xl overflow-hidden bg-slate-100 block hidden md:block shadow-sm hover:shadow-xl transition-all">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Post Instagram" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-[#0A1F3C]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 text-white">
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="heart" class="w-5 h-5 fill-current"></i> 943</span>
+                <span class="flex items-center gap-1 font-bold"><i data-lucide="message-circle" class="w-5 h-5 fill-current"></i> 56</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-slate-50 border-t border-slate-100 relative">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+          <div class="text-center mb-16">
+            <h2 class="text-[#113264] font-bold text-sm uppercase tracking-widest mb-3">Dúvidas Frequentes</h2>
+            <h3 class="text-3xl md:text-4xl font-bold text-[#0A1F3C] tracking-tight">Ainda não tem certeza?</h3>
+          </div>
+
+          <div class="space-y-4">
+            <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+              <button class="w-full text-left px-6 py-5 font-bold text-[#0A1F3C] flex justify-between items-center hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                O diploma EAD tem o mesmo peso do presencial?
+                <i data-lucide="chevron-down" class="faq-icon text-[#113264] transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed bg-slate-50/50">
+                Sim! Pela legislação do MEC, o diploma de um curso EAD é exatamente igual ao de um curso presencial, sem nenhuma distinção na certificação.
+              </div>
+            </div>
+
+            <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+              <button class="w-full text-left px-6 py-5 font-bold text-[#0A1F3C] flex justify-between items-center hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                Como funcionam as provas e avaliações?
+                <i data-lucide="chevron-down" class="faq-icon text-[#113264] transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed bg-slate-50/50">
+                A maioria das avaliações é feita online através da nossa plataforma. Dependendo do curso, pode haver a necessidade de apresentar um TCC de forma remota, seguindo diretrizes específicas do seu curso.
+              </div>
+            </div>
+
+            <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+              <button class="w-full text-left px-6 py-5 font-bold text-[#0A1F3C] flex justify-between items-center hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                Terei suporte em caso de dúvidas sobre a matéria?
+                <i data-lucide="chevron-down" class="faq-icon text-[#113264] transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed bg-slate-50/50">
+                Com certeza. Você terá acesso direto aos professores e tutores especializados através de fóruns, chats e sistema de chamados dentro do portal de estudos.
+              </div>
+            </div>
+
+            <div class="faq-item border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+              <button class="w-full text-left px-6 py-5 font-bold text-[#0A1F3C] flex justify-between items-center hover:bg-slate-50 transition-colors" onclick="toggleFaq(this)">
+                Qual é a duração dos cursos?
+                <i data-lucide="chevron-down" class="faq-icon text-[#113264] transition-transform duration-300"></i>
+              </button>
+              <div class="faq-answer px-6 text-slate-600 text-sm leading-relaxed bg-slate-50/50">
+                Os cursos de Pós-graduação variam de 6 a 12 meses. Os cursos de Graduação EAD variam de 2 anos (Tecnólogos) a 4 anos (Bacharelados e Licenciaturas). Tudo no seu ritmo!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-24 bg-[#F8FAFC] relative">
+        <div class="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
+          <div class="bg-[#113264] rounded-[2.5rem] p-10 md:p-20 text-center relative overflow-hidden shadow-2xl group">
+            <div class="absolute top-0 right-0 w-[200%] h-[200%] bg-gradient-to-tr from-transparent via-white/5 to-transparent rounded-full opacity-0 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-1000 -translate-x-1/2 -translate-y-1/2"></div>
+            
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight relative z-10">
+              Pronto para impulsionar a <br class="hidden md:block"/> sua carreira?
+            </h2>
+            <p class="text-slate-300 mb-10 max-w-2xl mx-auto text-lg relative z-10">
+              Junte-se a milhares de alunos que já transformaram seus futuros. As matrículas estão abertas com condições exclusivas por tempo limitado.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+              <a href="contato.html" class="inline-flex bg-[#D4AF37] text-[#0A1F3C] px-10 py-4 rounded-xl font-bold text-lg hover:bg-yellow-400 transition-all hover:scale-105 shadow-xl shadow-[#D4AF37]/20 justify-center items-center gap-2">
+                Fazer Minha Matrícula <i data-lucide="arrow-right" class="w-5 h-5"></i>
+              </a>
+              <a href="https://wa.me/553188014479" target="_blank" class="inline-flex bg-[#25D366] text-white border border-[#25D366] px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#20bd5a] transition-all justify-center items-center gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Chamar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-[#0A1F3C] pt-20 pb-10 border-t-4 border-[#D4AF37]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div>
+          <div class="flex items-center gap-2 mb-6">
+            <i data-lucide="graduation-cap" class="w-8 h-8 text-[#D4AF37]"></i>
+            <span class="text-2xl font-bold tracking-tight text-white">
+              EDU<span class="text-[#D4AF37]">BRASIL</span>
+            </span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Transformando vidas através da educação. Excelência acadêmica, flexibilidade e foco no seu desenvolvimento profissional.
+          </p>
+          <div class="flex gap-4">
+            <a href="https://www.instagram.com/celycastro.edubrasil/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-[#0A1F3C] transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-[#0A1F3C] transition-colors">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-6">Institucional</h4>
+          <ul class="space-y-4 text-sm text-slate-400">
+            <li><a href="sobre.html" class="text-[#D4AF37] transition-colors">Sobre a EduBrasil</a></li>
+            <li><a href="sobre.html" class="hover:text-[#D4AF37] transition-colors">Nossa Metodologia</a></li>
+            <li><a href="sobre.html" class="hover:text-[#D4AF37] transition-colors">Corpo Docente</a></li>
+            <li><a href="contato.html" class="hover:text-[#D4AF37] transition-colors">Trabalhe Conosco</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-6">Nossos Cursos</h4>
+          <ul class="space-y-4 text-sm text-slate-400">
+            <li><a href="cursos.html" class="hover:text-[#D4AF37] transition-colors">Graduação EAD</a></li>
+            <li><a href="cursos.html" class="hover:text-[#D4AF37] transition-colors">Pós-Graduação</a></li>
+            <li><a href="cursos.html" class="hover:text-[#D4AF37] transition-colors">Cursos Técnicos</a></li>
+            <li><a href="cursos.html" class="hover:text-[#D4AF37] transition-colors">Cursos de Capacitação</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-6">Fale Conosco</h4>
+          <ul class="space-y-4 text-sm text-slate-400">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#D4AF37] shrink-0 mt-0.5"></i>
+              <span>Av. Educacional, 1000 - Edifício Corporate, São Paulo/SP</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-[#D4AF37] shrink-0"></i>
+              <span>+55 31 8801-4479</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-[#D4AF37] shrink-0"></i>
+              <span>contato@edubrasil.edu.br</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-center gap-4">
+        <p class="text-slate-500 text-xs text-center">
+          © <span id="current-year"></span> EduBrasil. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/553188014479" target="_blank" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[99] bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:shadow-[#25D366]/50 transition-all duration-300 flex items-center justify-center group">
+    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.305-.885-.653-1.482-1.459-1.656-1.756-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+    <span class="absolute right-full mr-4 bg-white text-[#0A1F3C] text-sm font-bold px-4 py-2 rounded-xl shadow-lg border border-slate-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none hidden md:block">
+      Atendimento Rápido
+    </span>
+  </a>
+
+  <script>
+    lucide.createIcons();
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+    let isMobileMenuOpen = false;
+
+    window.addEventListener('scroll', () => {
+      const isScrolled = window.scrollY > 20;
+      
+      if (isScrolled) {
+        navbar.classList.add('nav-scrolled');
+        navbar.classList.remove('nav-top');
+        
+        document.getElementById('nav-logo-icon').classList.replace('text-white', 'text-[#113264]');
+        document.getElementById('nav-logo-text').classList.replace('text-white', 'text-[#0A1F3C]');
+        document.getElementById('nav-logo-highlight').classList.replace('text-yellow-400', 'text-[#D4AF37]');
+        mobileMenuIcon.classList.replace('text-white', 'text-[#0A1F3C]');
+        document.getElementById('nav-cta-btn').classList.replace('bg-white', 'bg-[#113264]');
+        document.getElementById('nav-cta-btn').classList.replace('text-[#113264]', 'text-white');
+        
+        document.getElementById('nav-home-link').classList.replace('text-yellow-400', 'text-[#D4AF37]');
+        document.querySelectorAll('.nav-link-other').forEach(link => {
+          link.classList.replace('text-slate-200', 'text-slate-600');
+        });
+      } else {
+        navbar.classList.remove('nav-scrolled');
+        navbar.classList.add('nav-top');
+        
+        document.getElementById('nav-logo-icon').classList.replace('text-[#113264]', 'text-white');
+        document.getElementById('nav-logo-text').classList.replace('text-[#0A1F3C]', 'text-white');
+        document.getElementById('nav-logo-highlight').classList.replace('text-[#D4AF37]', 'text-yellow-400');
+        mobileMenuIcon.classList.replace('text-[#0A1F3C]', 'text-white');
+        document.getElementById('nav-cta-btn').classList.replace('bg-[#113264]', 'bg-white');
+        document.getElementById('nav-cta-btn').classList.replace('text-white', 'text-[#113264]');
+        
+        document.getElementById('nav-home-link').classList.replace('text-[#D4AF37]', 'text-yellow-400');
+        document.querySelectorAll('.nav-link-other').forEach(link => {
+          link.classList.replace('text-slate-600', 'text-slate-200');
+        });
+      }
+    });
+
+    function toggleMobileMenu() {
+      isMobileMenuOpen = !isMobileMenuOpen;
+      if (isMobileMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        mobileMenuIcon.setAttribute('data-lucide', 'x');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        mobileMenuIcon.setAttribute('data-lucide', 'menu');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleFaq(button) {
+      const parent = button.parentElement;
+      
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (item !== parent) {
+          item.classList.remove('active');
+        }
+      });
+      
+      parent.classList.toggle('active');
+    }
+
+    const heroData = [
+      {
+        tag: "Excelência em Educação EAD",
+        title: "O seu próximo nível profissional ",
+        highlight: "começa aqui.",
+        desc: "Cursos de graduação e pós-graduação com metodologia inovadora, flexibilidade para a sua rotina e reconhecimento máximo pelo MEC."
+      },
+      {
+        tag: "Pós-Graduação e MBA",
+        title: "Especialize-se com os líderes ",
+        highlight: "do mercado.",
+        desc: "Programas focados em networking, resolução de problemas reais e ascensão rápida na sua carreira corporativa."
+      },
+      {
+        tag: "Tecnologia e Inovação",
+        title: "Aprenda as profissões do ",
+        highlight: "futuro.",
+        desc: "Cursos de tecnologia com laboratórios virtuais e projetos práticos desde o primeiro semestre."
+      }
+    ];
+
+    let currentHeroIndex = 0;
+    
+    function setHeroSlide(index) {
+      document.querySelectorAll('.hero-bg').forEach((bg, i) => {
+        if (i === index) {
+          bg.classList.replace('opacity-0', 'opacity-100');
+        } else {
+          bg.classList.replace('opacity-100', 'opacity-0');
+        }
+      });
+
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        if (i === index) {
+          dot.className = "hero-dot transition-all duration-300 rounded-full h-1.5 w-8 bg-[#D4AF37]";
+        } else {
+          dot.className = "hero-dot transition-all duration-300 rounded-full h-1.5 w-2 bg-white/30 hover:bg-white/60";
+        }
+      });
+
+      const contentDiv = document.getElementById('hero-content');
+      contentDiv.classList.remove('fade-in');
+      
+      void contentDiv.offsetWidth; 
+      
+      document.getElementById('hero-tag').textContent = heroData[index].tag;
+      document.getElementById('hero-title').childNodes[0].nodeValue = heroData[index].title;
+      document.getElementById('hero-highlight').textContent = heroData[index].highlight;
+      document.getElementById('hero-desc').textContent = heroData[index].desc;
+      
+      contentDiv.classList.add('fade-in');
+      currentHeroIndex = index;
+    }
+
+    setInterval(() => {
+      setHeroSlide((currentHeroIndex + 1) % heroData.length);
+    }, 6000);
+
+    function scrollCursos(direction) {
+      const container = document.getElementById('cursos-container');
+      const amount = direction === 'left' ? -400 : 400;
+      container.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    const testimonials = [
+      {
+        text: "A flexibilidade do EAD me permitiu conciliar o trabalho com a pós-graduação. O material é extremamente atualizado e os tutores são muito atenciosos.",
+        name: "Mariana Silva", role: "Analista Financeira", img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      },
+      {
+        text: "Estudar na EduBrasil abriu portas na minha carreira que eu não imaginava. A metodologia focada na prática fez toda a diferença em entrevistas.",
+        name: "Carlos Eduardo", role: "Desenvolvedor de Software", img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      },
+      {
+        text: "Me senti acolhida desde a matrícula. A plataforma de estudos é fácil de usar e as aulas em vídeo têm qualidade de cinema. Recomendo de olhos fechados.",
+        name: "Fernanda Costa", role: "Gestora de RH", img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+      }
+    ];
+
+    function setTestimonial(index) {
+      const contentDiv = document.getElementById('test-content');
+      contentDiv.classList.remove('fade-in');
+      void contentDiv.offsetWidth;
+      
+      document.getElementById('test-text').textContent = `"${testimonials[index].text}"`;
+      document.getElementById('test-name').textContent = testimonials[index].name;
+      document.getElementById('test-role').textContent = testimonials[index].role;
+      document.getElementById('test-img').src = testimonials[index].img;
+
+      document.querySelectorAll('.test-dot').forEach((dot, i) => {
+        if (i === index) {
+          dot.className = "test-dot transition-all duration-300 rounded-full h-2 w-10 bg-[#D4AF37]";
+        } else {
+          dot.className = "test-dot transition-all duration-300 rounded-full h-2 w-2 bg-white/20 hover:bg-white/50";
+        }
+      });
+      
+      contentDiv.classList.add('fade-in');
+    }
+  </script>
+</body>
+</html>
