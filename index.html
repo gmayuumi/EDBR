@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EDUBRASIL | Excelência em Ensino Superior e Técnico</title>
     
-    <!-- SEO Meta Tags -->
+   
     <meta name="description" content="Educação de excelência. Graduação, Segunda Graduação, Cursos Técnicos, Capacitação e EJA. Formação acadêmica estruturada para o mercado.">
     
-    <!-- Fonts: Inter (Corpo) e Sora (Títulos Editoriais) -->
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
+   
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -21,12 +21,12 @@
                 extend: {
                     colors: {
                         brand: {
-                            darkPrimary: '#050F1A', // Azul ultra profundo e sóbrio
+                            darkPrimary: '#050F1A', 
                             darkSecondary: '#0B1A2C',
                             blue: '#112945',
-                            lightBg: '#F8FAFC',     // Cinza muito sutil (editorial)
-                            borderGray: '#E2E8F0',  // Bordas finas
-                            accent: '#B5955C',      // Dourado fosco refinado
+                            lightBg: '#F8FAFC',     
+                            borderGray: '#E2E8F0',  
+                            accent: '#B5955C',      
                             accentHover: '#9C7E4A'
                         }
                     },
@@ -39,15 +39,15 @@
         }
     </script>
 
-    <!-- Lucide Icons -->
+   
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-        /* Remoção de sombras exageradas. Uso de sombras corporativas finas. */
+        
         .editorial-shadow {
             box-shadow: 0 4px 20px rgba(5, 15, 26, 0.03);
         }
-        /* Transições suaves e imperceptíveis (motion design corporativo) */
+       
         .premium-transition {
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -56,7 +56,7 @@
             color: #050F1A !important;
             font-weight: 600;
         }
-        /* Scrollbar elegante */
+        
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -73,7 +73,7 @@
 </head>
 <body class="bg-white text-gray-800 font-sans antialiased selection:bg-brand-darkPrimary selection:text-white">
 
-    <!-- TOP ANNOUNCEMENT BAR (Clean & Sóbria) -->
+   
     <div class="bg-brand-darkPrimary text-white/90 text-[10px] font-medium tracking-[0.15em] uppercase py-3 px-4 border-b border-white/5">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
             <div class="flex items-center gap-5">
@@ -93,12 +93,12 @@
         </div>
     </div>
 
-    <!-- NAVBAR PREMIUM (Minimalista) -->
+   
     <header id="main-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-borderGray premium-transition">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-24"> <!-- Altura generosa -->
+            <div class="flex items-center justify-between h-24"> 
                 
-                <!-- Logo Tipográfico Corporativo -->
+                
                 <a href="#" onclick="navigateTo('inicio')" class="flex items-center gap-4 group focus:outline-none">
                     <div class="w-10 h-10 bg-brand-darkPrimary flex items-center justify-center">
                         <span class="text-white font-sora font-medium text-lg tracking-tighter">EB</span>
@@ -109,7 +109,7 @@
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
+                
                 <nav class="hidden lg:flex items-center gap-8">
                     <button onclick="navigateTo('inicio')" class="nav-link text-[13px] font-medium text-brand-darkPrimary hover:text-brand-accent premium-transition cursor-pointer py-2 border-b-2 border-transparent active-nav-link">Início</button>
                     <button onclick="navigateTo('cursos')" class="nav-link text-[13px] font-medium text-gray-500 hover:text-brand-darkPrimary premium-transition cursor-pointer py-2 border-b-2 border-transparent">Programas e Cursos</button>
@@ -119,7 +119,7 @@
                     <button onclick="navigateTo('faq')" class="nav-link text-[13px] font-medium text-gray-500 hover:text-brand-darkPrimary premium-transition cursor-pointer py-2 border-b-2 border-transparent">FAQ</button>
                 </nav>
 
-                <!-- CTA -->
+                
                 <div class="flex items-center gap-5">
                     <button onclick="navigateTo('cursos')" class="hidden md:inline-flex bg-brand-darkPrimary hover:bg-brand-darkSecondary text-white text-[11px] font-bold uppercase tracking-[0.15em] px-8 py-4 premium-transition">
                         Matricule-se
@@ -131,7 +131,7 @@
             </div>
         </div>
 
-        <!-- Mobile Menu -->
+        
         <div id="mobile-menu" class="hidden lg:hidden border-t border-brand-borderGray bg-white px-4 py-6 space-y-4 absolute w-full left-0 editorial-shadow">
             <button onclick="navigateTo('inicio')" class="block w-full text-left py-3 text-[13px] uppercase tracking-wider text-brand-darkPrimary font-medium border-b border-brand-lightBg">Início</button>
             <button onclick="navigateTo('cursos')" class="block w-full text-left py-3 text-[13px] uppercase tracking-wider text-gray-500 font-medium border-b border-brand-lightBg">Programas e Cursos</button>
@@ -147,18 +147,18 @@
         </div>
     </header>
 
-    <!-- CONTENT WRAPPER -->
+    
     <main>
         
-        <!-- PAGE 1: HOMEPAGE INSTITUCIONAL -->
+        
         <div id="page-inicio" class="page-section">
             
-            <!-- 2. HERO SECTION (Editorial, Clean e Sofisticada) -->
+            
             <section class="bg-brand-darkPrimary text-white py-20 lg:py-32 relative">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
                         
-                        <!-- Coluna Textual Corporativa -->
+                       
                         <div class="lg:col-span-7 space-y-8 pr-0 lg:pr-12">
                             <div class="inline-flex items-center gap-3">
                                 <div class="w-8 h-[1px] bg-brand-accent"></div>
@@ -183,14 +183,14 @@
                             </div>
                         </div>
 
-                        <!-- Coluna de Imagem / Fotografia Editorial Premium -->
+                        
                         <div class="lg:col-span-5">
                             <div class="relative aspect-[4/3] bg-brand-darkSecondary">
                                 <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1000&auto=format&fit=crop" 
                                      alt="Biblioteca universitária moderna EDUBRASIL" 
                                      class="object-cover w-full h-full opacity-90">
                                 
-                                <!-- Preço de Entrada Promocional Estilo Estácio (Premium Version) -->
+                                
                                 <div class="absolute -bottom-6 -left-6 bg-brand-accent text-[#050F1A] p-6 shadow-2xl border border-white/10">
                                     <span class="text-[10px] font-bold uppercase tracking-widest block opacity-75">Graduação EAD</span>
                                     <p class="font-sora font-semibold text-2xl sm:text-3xl mt-1">R$ 149,90<span class="text-xs font-light">/mês</span></p>
@@ -203,7 +203,7 @@
                 </div>
             </section>
 
-            <!-- 3. TRUST BAR EDITORIAL (Fina, Direta, Sem Exageros) -->
+           
             <section class="border-b border-brand-borderGray bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-brand-borderGray">
@@ -244,7 +244,7 @@
                 </div>
             </section>
 
-            <!-- 4. CURSOS E PROGRAMAS (Layout Grid Matemático e Refinado) -->
+            
             <section class="py-24 bg-brand-lightBg">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
@@ -254,7 +254,7 @@
                             <h2 class="font-sora font-light text-3xl sm:text-4xl text-brand-darkPrimary tracking-tight">Programas em Destaque</h2>
                         </div>
                         
-                        <!-- Abas Minimalistas -->
+                        
                         <div class="flex flex-wrap gap-6 lg:gap-8">
                             <button onclick="switchFeaturedTab('licenciaturas')" id="tab-btn-licenciaturas" class="tab-btn pb-2 text-[12px] font-medium uppercase tracking-wider text-gray-400 hover:text-brand-darkPrimary border-b-2 border-transparent premium-transition active-tab-btn">Licenciaturas</button>
                             <button onclick="switchFeaturedTab('bacharelados')" id="tab-btn-bacharelados" class="tab-btn pb-2 text-[12px] font-medium uppercase tracking-wider text-gray-400 hover:text-brand-darkPrimary border-b-2 border-transparent premium-transition">Bacharelados</button>
@@ -263,9 +263,9 @@
                         </div>
                     </div>
 
-                    <!-- Container Grid Rigoroso -->
+                  
                     <div id="featured-courses-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Cards injetados via JS -->
+                     
                     </div>
 
                     <div class="mt-16 text-center">
@@ -277,7 +277,7 @@
                 </div>
             </section>
 
-            <!-- 5. FORMAS DE INGRESSO -->
+          
             <section class="py-24 bg-white border-b border-brand-borderGray" id="secao-ingresso">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
@@ -291,7 +291,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         
-                        <!-- Método 1 -->
+                        
                         <div class="border border-gray-200 p-8 hover:border-brand-darkPrimary premium-transition flex flex-col justify-between h-full bg-brand-lightBg">
                             <div class="space-y-4">
                                 <div class="w-10 h-10 bg-white flex items-center justify-center rounded-sm text-brand-accent border border-gray-200">
@@ -309,7 +309,7 @@
                             </div>
                         </div>
 
-                        <!-- Método 2 -->
+                       
                         <div class="border border-gray-200 p-8 hover:border-brand-darkPrimary premium-transition flex flex-col justify-between h-full bg-brand-lightBg">
                             <div class="space-y-4">
                                 <div class="w-10 h-10 bg-white flex items-center justify-center rounded-sm text-brand-accent border border-gray-200">
@@ -327,7 +327,7 @@
                             </div>
                         </div>
 
-                        <!-- Método 3 -->
+                       
                         <div class="border border-gray-200 p-8 hover:border-brand-darkPrimary premium-transition flex flex-col justify-between h-full bg-brand-lightBg">
                             <div class="space-y-4">
                                 <div class="w-10 h-10 bg-white flex items-center justify-center rounded-sm text-brand-accent border border-gray-200">
@@ -349,7 +349,7 @@
                 </div>
             </section>
 
-            <!-- 6. PROGRAMAS DE FACILITAÇÃO FINANCEIRA (REFORMULADO: Foco em Negociação Direta e Personalização) -->
+            
             <section class="py-24 bg-brand-lightBg border-b border-brand-borderGray" id="secao-facilidades">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
@@ -361,7 +361,7 @@
                                 Na EDUBRASIL, acreditamos que sua formação não deve ser adiada por questões financeiras. Por isso, temos um canal aberto focado em encontrar o formato ideal de investimento para você.
                             </p>
 
-                            <!-- Informativos rápidos de contato comercial -->
+                           
                             <div class="space-y-4">
                                 <div class="bg-white p-5 border border-gray-200 flex items-start gap-4">
                                     <div class="w-8 h-8 rounded-full bg-brand-accent/10 flex items-center justify-center text-brand-accent flex-shrink-0">
@@ -388,7 +388,7 @@
                             </div>
                         </div>
 
-                        <!-- Três Pilares de Conversão com Menos Rigidez Promessual -->
+                      
                         <div class="lg:col-span-7">
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                 
@@ -429,15 +429,15 @@
                 </div>
             </section>
 
-            <!-- 7. SOBRE A INSTITUIÇÃO COM VÍDEO -->
+           
             <section class="py-24 bg-brand-darkPrimary text-white overflow-hidden" id="secao-institucional">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                         
-                        <!-- Vídeo Institucional (Design Premium/Editorial) -->
+                       
                         <div class="lg:col-span-6 order-2 lg:order-1">
                             <div class="relative group cursor-pointer w-full">
-                                <!-- Moldura fina externa (Whitespace corporativo) -->
+                              
                                 <div class="absolute -inset-4 border border-white/5 premium-transition group-hover:border-white/20 pointer-events-none hidden sm:block"></div>
                                 
                                 <div class="relative aspect-video bg-brand-darkSecondary overflow-hidden">
@@ -445,15 +445,15 @@
                                          alt="Vídeo de Apresentação EDUBRASIL" 
                                          class="object-cover w-full h-full opacity-60 mix-blend-luminosity premium-transition duration-700 group-hover:opacity-80 group-hover:scale-105">
                                     
-                                    <!-- Overlay de Controle do Vídeo -->
+                                    
                                     <div class="absolute inset-0 bg-brand-darkPrimary/30 flex items-center justify-center premium-transition group-hover:bg-brand-darkPrimary/10">
-                                        <!-- Play Button Minimalista -->
+                                       
                                         <div class="w-20 h-20 rounded-full border border-white/20 bg-[#050F1A]/60 backdrop-blur-md text-white flex items-center justify-center premium-transition group-hover:bg-brand-accent group-hover:border-brand-accent group-hover:text-[#050F1A] group-hover:scale-110">
                                             <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
                                         </div>
                                     </div>
 
-                                    <!-- Etiqueta do Vídeo Sóbria -->
+                                 
                                     <div class="absolute bottom-6 left-6 max-w-[80%]">
                                         <div class="bg-brand-darkPrimary/95 backdrop-blur-md px-6 py-4 border-l-2 border-brand-accent">
                                             <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-white block">Apresentação Institucional</span>
@@ -464,7 +464,7 @@
                             </div>
                         </div>
 
-                        <!-- Texto Institucional -->
+                        
                         <div class="lg:col-span-6 space-y-8 order-1 lg:order-2 pl-0 lg:pl-8">
                             <span class="text-[10px] font-bold text-brand-accent uppercase tracking-[0.2em] block">Institucional</span>
                             <h2 class="font-sora font-light text-3xl sm:text-4xl leading-tight tracking-tight">Presença sólida. Formação de impacto.</h2>
@@ -480,14 +480,14 @@
                 </div>
             </section>
 
-            <!-- 8. ESTUDO NA PALMA DA MÃO -->
+         
             <section class="py-24 bg-[#050F1A] text-white overflow-hidden relative">
                 <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-brand-blue/30 rounded-full blur-[100px] pointer-events-none"></div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                         
-                        <!-- Conteúdo Explicativo do App -->
+                       
                         <div class="lg:col-span-7 space-y-8">
                             <span class="text-[10px] font-bold text-brand-accent uppercase tracking-[0.2em] block">Tecnologia Integrada</span>
                             <h2 class="font-sora font-light text-3xl sm:text-4xl tracking-tight leading-tight">Sua vida acadêmica em um único ecossistema mobile</h2>
@@ -495,7 +495,7 @@
                                 Através do aplicativo exclusivo do portal de alunos EDUBRASIL, você acompanha sua evolução, acessa cronogramas pedagógicos, asiste videoaulas gravadas e obtém assessoria direta pelo seu celular.
                             </p>
 
-                            <!-- Itens Informativos -->
+                            
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10 max-w-xl">
                                 <div class="space-y-1">
                                     <div class="flex items-center gap-2 text-brand-accent font-medium text-sm">
@@ -511,7 +511,7 @@
                                 </div>
                             </div>
 
-                            <!-- Botões de Download Premium -->
+                           
                             <div class="flex flex-wrap gap-4 pt-4">
                                 <a href="#" class="border border-white/20 hover:border-white/50 px-6 py-3.5 flex items-center gap-3 bg-white/5 premium-transition">
                                     <i data-lucide="play-square" class="w-5 h-5 text-brand-accent"></i>
@@ -530,7 +530,7 @@
                             </div>
                         </div>
 
-                        <!-- Mockup Editorial de Celular Premium -->
+                       
                         <div class="lg:col-span-5 flex justify-center">
                             <div class="relative w-72 h-[550px] bg-brand-darkSecondary rounded-[36px] border-8 border-white/10 shadow-2xl overflow-hidden">
                                 <!-- Top Notch do mockup -->
@@ -538,7 +538,7 @@
                                     <div class="w-24 h-4 bg-[#050F1A] rounded-b-xl"></div>
                                 </div>
                                 
-                                <!-- Tela interna do App (Mockup de Interface da EDUBRASIL) -->
+                               
                                 <div class="h-full pt-10 px-6 bg-brand-darkPrimary text-white flex flex-col justify-between pb-8">
                                     <div class="space-y-6">
                                         <div class="flex justify-between items-center border-b border-white/5 pb-4">
@@ -591,7 +591,7 @@
                 </div>
             </section>
 
-            <!-- 9. LIDERANÇA & REDES SOCIAIS (Seção Exclusiva Diretoria) -->
+           
             <section class="py-24 bg-white border-b border-brand-borderGray" id="secao-lideranca">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     
@@ -604,7 +604,7 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                         
-                        <!-- Card CEO Cely Castro -->
+                       
                         <div class="group bg-brand-lightBg border border-gray-200 p-8 flex flex-col sm:flex-row items-center sm:items-start gap-8 hover:border-brand-darkPrimary premium-transition">
                             <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-brand-accent/20 flex-shrink-0 bg-gray-100">
                                 <img src="https://i.ibb.co/PsWn5LLd/cely.png" alt="Cely Castro, Diretora EDUBRASIL" class="w-full h-full object-cover premium-transition">
@@ -621,7 +621,7 @@
                             </div>
                         </div>
 
-                        <!-- Card Comunidade EDUBRASIL -->
+                        
                         <div class="group bg-brand-lightBg border border-gray-200 p-8 flex flex-col sm:flex-row items-center sm:items-start gap-8 hover:border-brand-darkPrimary premium-transition">
                             <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-brand-accent/20 flex-shrink-0 bg-brand-darkPrimary flex items-center justify-center p-0">
                                 <img src="https://i.ibb.co/LdZhGJXb/edubrasil-1.png" alt="Logo EDUBRASIL" class="w-full h-full object-cover">
@@ -642,7 +642,7 @@
                 </div>
             </section>
 
-            <!-- 10. FAQ INSTITUCIONAL -->
+            
             <section class="py-24 bg-brand-lightBg" id="secao-faq">
                 <div class="max-w-3xl mx-auto px-4 sm:px-6">
                     
@@ -688,7 +688,7 @@
         </div>
 
 
-        <!-- PAGE 2: PORTAL DE CURSOS -->
+      
         <div id="page-cursos" class="page-section hidden bg-brand-lightBg">
             
             <section class="bg-brand-darkPrimary text-white py-16 border-b border-brand-accent/20">
@@ -703,7 +703,7 @@
                     
                     <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
                         
-                        <!-- Busca -->
+                        
                         <div class="relative w-full lg:w-[350px]">
                             <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
                                 <i data-lucide="search" class="w-4 h-4"></i>
@@ -711,7 +711,7 @@
                             <input type="text" id="course-search-input" onkeyup="filterCourses()" placeholder="Pesquisar programa..." class="w-full bg-brand-lightBg border border-gray-200 pl-12 pr-4 py-3.5 text-[13px] text-brand-darkPrimary focus:outline-none focus:border-brand-darkPrimary premium-transition">
                         </div>
 
-                        <!-- Filtros Rápidos (Categorias Expandidas) -->
+                       
                         <div class="flex flex-wrap justify-end gap-2 w-full lg:w-auto" id="catalog-category-filters">
                             <button onclick="setCatalogCategory('todos')" id="cat-filter-todos" class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider bg-brand-darkPrimary text-white premium-transition">Todos</button>
                             <button onclick="setCatalogCategory('licenciaturas')" id="cat-filter-licenciaturas" class="px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider bg-brand-lightBg border border-gray-200 text-gray-600 hover:border-brand-darkPrimary hover:text-brand-darkPrimary premium-transition">Licenciaturas</button>
@@ -742,10 +742,10 @@
             <section class="py-16 bg-brand-lightBg min-h-[500px]">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div id="catalog-courses-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Javascript injeção -->
+                    
                     </div>
 
-                    <!-- Vazio -->
+                  
                     <div id="no-results-message" class="hidden text-center py-24">
                         <i data-lucide="info" class="w-8 h-8 text-gray-300 mx-auto mb-4"></i>
                         <h4 class="font-sora font-medium text-lg text-brand-darkPrimary">Nenhum programa encontrado.</h4>
@@ -757,7 +757,7 @@
 
         </div>
 
-        <!-- 11. CTA FINAL (Lead Capture Institucional) -->
+        
         <section class="py-24 bg-brand-darkPrimary text-white text-center border-t border-white/5">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
                 <h2 class="font-sora font-light text-3xl sm:text-4xl leading-tight">O próximo passo decisivo para a sua carreira.</h2>
@@ -777,12 +777,12 @@
 
     </main>
 
-    <!-- 12. FOOTER PREMIUM (Corporate Clean & Reais) -->
+    
     <footer class="bg-[#030911] text-white/70 text-[12px] pt-20 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
                 
-                <!-- Coluna 1: Logo, Identificação e Selo Digital e-MEC -->
+               
                 <div class="space-y-6">
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-8 bg-brand-darkPrimary border border-white/10 flex items-center justify-center">
@@ -794,7 +794,7 @@
                         Polo educacional de excelência. Oferta de Graduação, Segunda Graduação e Capacitação em parceria com FAVENI e UNIFAVENI. Certificações de Cursos Técnicos e EJA operados por instituições associadas.
                     </p>
                     
-                    <!-- Selo Digital e-MEC Simulado de Alta Conversão -->
+                    
                     <div class="border border-white/10 p-3 flex items-center gap-3 bg-white/5 rounded-sm max-w-xs">
                         <div class="w-12 h-12 bg-white flex items-center justify-center rounded-sm">
                             <i data-lucide="qr-code" class="w-10 h-10 text-brand-darkPrimary"></i>
@@ -806,7 +806,7 @@
                     </div>
                 </div>
 
-                <!-- Coluna 2 -->
+                
                 <div>
                     <h4 class="font-medium text-white text-[11px] uppercase tracking-widest mb-6">Navegação</h4>
                     <ul class="space-y-4">
@@ -817,7 +817,7 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 3 -->
+                
                 <div>
                     <h4 class="font-medium text-white text-[11px] uppercase tracking-widest mb-6">Atendimento & Matrículas</h4>
                     <ul class="space-y-4">
@@ -838,7 +838,7 @@
                     </ul>
                 </div>
 
-                <!-- Coluna 4 -->
+               
                 <div>
                     <h4 class="font-medium text-white text-[11px] uppercase tracking-widest mb-6">Endereço Administrativo</h4>
                     <ul class="space-y-4 font-light text-[12px] text-white/50">
@@ -855,7 +855,7 @@
 
             </div>
 
-            <!-- Assinatura Regulamentar -->
+            
             <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-light text-white/40 text-center md:text-left">
                 <p>EDUBRASIL Ensino & Capacitação | A educação que impulsiona o mercado.</p>
                 <p>Desenvolvido com excelência e rigor corporativo.</p>
@@ -863,7 +863,7 @@
         </div>
     </footer>
 
-    <!-- JS DE COMPORTAMENTO E DESIGN SYSTEM -->
+  
     <script>
         const coursesData = [
             // BACHARELADOS & LICENCIATURAS (Graduações)
@@ -918,7 +918,7 @@
             }
         });
 
-        // NAVEGAÇÃO DE PÁGINAS VIRTUAIS
+        
         function navigateTo(targetPage) {
             document.getElementById('mobile-menu').classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -961,7 +961,7 @@
             lucide.createIcons();
         }
 
-        // RENDERIZADOR DE CARD (Grid Perfeito, Sem Estoura, Ultra Clean Corporativo)
+       
         function createCourseCardMarkup(course) {
             return `
                 <div class="group bg-white border border-gray-200 flex flex-col h-full hover:border-brand-darkPrimary premium-transition">
@@ -1037,7 +1037,7 @@
             lucide.createIcons();
         }
 
-        // Definição e alternação de Categoria do catálogo completo
+      
         function setCatalogCategory(category) {
             activeCatalogCategory = category;
             const buttons = document.querySelectorAll('#catalog-category-filters button');
@@ -1057,7 +1057,7 @@
             setCatalogCategory('todos');
         }
 
-        // FAQ interativo
+   
         function toggleFaq(index) {
             const answers = document.querySelectorAll('.faq-answer');
             const icons = document.querySelectorAll('.faq-icon');
